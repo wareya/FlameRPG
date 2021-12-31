@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=2]
+
+[ext_resource path="res://assets/cutscene/9patchthing_narration.png" type="Texture" id=1]
+
+[resource]
+texture = ExtResource( 1 )
+region_rect = Rect2( 0, 0, 447, 108 )
+margin_left = 14.261
+margin_right = 11.3113
+margin_top = 15.4925
+margin_bottom = 5.84406

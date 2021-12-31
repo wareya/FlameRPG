@@ -1,0 +1,498 @@
+[gd_scene load_steps=51 format=2]
+
+[ext_resource path="res://assets/cutscene/textbox narration 2.png" type="Texture" id=1]
+[ext_resource path="res://singletons/Manager.gd" type="Script" id=2]
+[ext_resource path="res://assets/charart/FaceD-0.png" type="Texture" id=3]
+[ext_resource path="res://singletons/BgHolder.gd" type="Script" id=6]
+[ext_resource path="res://scenes/abstract/CampMenu.tscn" type="PackedScene" id=7]
+[ext_resource path="res://singletons/Tachie.tscn" type="PackedScene" id=8]
+[ext_resource path="res://assets/font/Oxanium-SemiBold.ttf" type="DynamicFontData" id=9]
+[ext_resource path="res://assets/font/Quantico-Bold.ttf" type="DynamicFontData" id=10]
+[ext_resource path="res://assets/cutscene/faceboxtop.png" type="Texture" id=12]
+[ext_resource path="res://assets/cutscene/faceboxbottom.png" type="Texture" id=13]
+[ext_resource path="res://assets/ui/goodblip.wav" type="AudioStream" id=15]
+[ext_resource path="res://assets/font/Oxanium-Medium.ttf" type="DynamicFontData" id=17]
+[ext_resource path="res://assets/font/Quantico-Italic.ttf" type="DynamicFontData" id=18]
+[ext_resource path="res://assets/font/Quantico-BoldItalic.ttf" type="DynamicFontData" id=19]
+[ext_resource path="res://assets/font/Quantico-Regular.ttf" type="DynamicFontData" id=20]
+[ext_resource path="res://scenes/abstract/ScreenFader.gd" type="Script" id=21]
+[ext_resource path="res://resources/ScreenFader.shader" type="Shader" id=22]
+[ext_resource path="res://assets/ui/fadetest.png" type="Texture" id=23]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Fade"
+tracks/0/type = "value"
+tracks/0/path = NodePath("BgHolder2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 1.0 ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 1 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "finish_fading"
+} ]
+}
+
+[sub_resource type="Animation" id=2]
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( -2, -2 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=3]
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( -2, -2 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="DynamicFont" id=4]
+size = 28
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+font_data = ExtResource( 19 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 28
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+font_data = ExtResource( 18 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 28
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 28
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="AtlasTexture" id=8]
+region = Rect2( 144, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=9]
+region = Rect2( 192, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=10]
+region = Rect2( 240, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=11]
+region = Rect2( 0, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=12]
+region = Rect2( 48, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=13]
+region = Rect2( 96, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=14]
+region = Rect2( 240, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=15]
+region = Rect2( 0, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=16]
+region = Rect2( 48, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=17]
+region = Rect2( 96, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=18]
+region = Rect2( 144, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=19]
+region = Rect2( 192, 0, 48, 48 )
+
+[sub_resource type="SpriteFrames" id=20]
+animations = [ {
+"frames": [ SubResource( 8 ), SubResource( 9 ), SubResource( 10 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ), SubResource( 8 ), SubResource( 8 ) ],
+"loop": true,
+"name": "next",
+"speed": 15.0
+}, {
+"frames": [ SubResource( 14 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 16 ), SubResource( 17 ), SubResource( 18 ), SubResource( 19 ), SubResource( 14 ), SubResource( 14 ) ],
+"loop": true,
+"name": "done",
+"speed": 15.0
+} ]
+
+[sub_resource type="VisualShaderNodeTexture" id=21]
+source = 2
+
+[sub_resource type="VisualShaderNodeInput" id=22]
+input_name = "texture_pixel_size"
+
+[sub_resource type="VisualShader" id=23]
+code = "shader_type canvas_item;
+
+
+
+void vertex() {
+// Output:0
+
+}
+
+void fragment() {
+// Texture:2
+	vec3 n_out2p0;
+	float n_out2p1;
+	{
+		vec4 _tex_read = texture(TEXTURE , UV.xy);
+		n_out2p0 = _tex_read.rgb;
+		n_out2p1 = _tex_read.a;
+	}
+
+// Input:3
+	vec3 n_out3p0 = vec3(TEXTURE_PIXEL_SIZE, 1.0);
+
+// Output:0
+	COLOR.rgb = n_out2p0;
+	COLOR.a = n_out2p1;
+	NORMAL = n_out3p0;
+
+}
+
+void light() {
+// Output:0
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/fragment/2/node = SubResource( 21 )
+nodes/fragment/2/position = Vector2( -40, 180 )
+nodes/fragment/3/node = SubResource( 22 )
+nodes/fragment/3/position = Vector2( -40, 20 )
+nodes/fragment/connections = PoolIntArray( 2, 0, 0, 0, 2, 1, 0, 1, 3, 0, 0, 2 )
+
+[sub_resource type="ShaderMaterial" id=24]
+shader = SubResource( 23 )
+
+[sub_resource type="DynamicFont" id=25]
+size = 30
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+extra_spacing_space = 3
+font_data = ExtResource( 9 )
+
+[sub_resource type="DynamicFont" id=26]
+size = 30
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+extra_spacing_space = 3
+font_data = ExtResource( 18 )
+
+[sub_resource type="DynamicFont" id=27]
+size = 30
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+extra_spacing_space = 3
+font_data = ExtResource( 9 )
+
+[sub_resource type="DynamicFont" id=28]
+size = 30
+outline_size = 2
+outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
+use_filter = true
+extra_spacing_space = 3
+font_data = ExtResource( 17 )
+
+[sub_resource type="CanvasItemMaterial" id=29]
+
+[sub_resource type="Animation" id=30]
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( -2, -2 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=31]
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( -2, -2 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="ShaderMaterial" id=32]
+shader = ExtResource( 22 )
+shader_param/fadeamount = 0.0
+shader_param/invert = false
+
+[node name="Manager" type="CanvasLayer"]
+script = ExtResource( 2 )
+
+[node name="BgLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="BgHolder" type="TextureRect" parent="BgLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand = true
+stretch_mode = 7
+script = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BgHolder2" type="TextureRect" parent="BgLayer/BgHolder"]
+modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -1.0
+margin_right = -1.0
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Fader" type="AnimationPlayer" parent="BgLayer/BgHolder"]
+anims/Fade = SubResource( 1 )
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 1, 1, 1, 0.572549 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Tachie1" parent="." instance=ExtResource( 8 )]
+visible = false
+
+[node name="Tachie2" parent="." instance=ExtResource( 8 )]
+visible = false
+
+[node name="Tachie3" parent="." instance=ExtResource( 8 )]
+visible = false
+
+[node name="FadeoutUnder" type="ColorRect" parent="."]
+visible = false
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeoutUnder"]
+anims/fadein = SubResource( 2 )
+anims/fadeout = SubResource( 3 )
+
+[node name="CampMenu" parent="." instance=ExtResource( 7 )]
+visible = false
+
+[node name="Textbox" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -448.0
+margin_right = 448.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Textbox"]
+position = Vector2( 456, 608 )
+scale = Vector2( 0.667, 0.667 )
+texture = ExtResource( 1 )
+
+[node name="Label" type="RichTextLabel" parent="Textbox"]
+anchor_left = 0.071
+anchor_top = 0.767
+anchor_right = 0.92
+anchor_bottom = 0.967
+margin_left = 144.384
+margin_top = -8.23999
+margin_right = -0.320007
+margin_bottom = -8.23999
+rect_clip_content = false
+custom_fonts/bold_italics_font = SubResource( 4 )
+custom_fonts/italics_font = SubResource( 5 )
+custom_fonts/bold_font = SubResource( 6 )
+custom_fonts/normal_font = SubResource( 7 )
+custom_colors/font_color_shadow = Color( 0.223529, 0.227451, 0.286275, 1 )
+custom_constants/shadow_offset_x = 3
+custom_constants/shadow_offset_y = 1
+custom_constants/line_separation = -8
+bbcode_enabled = true
+bbcode_text = "Is this [b]really[/b] where we're supposed to go? It smells [i]weird[/i], and I'm getting kind of weirded out. We should get out of here. 
+[b][i]shuffling noises[/i][/b]"
+text = "Is this really where we're supposed to go? It smells weird, and I'm getting kind of weirded out. We should get out of here. 
+shuffling noises"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NextAnim" type="AnimatedSprite" parent="Textbox"]
+position = Vector2( 848, 656 )
+frames = SubResource( 20 )
+animation = "next"
+frame = 3
+playing = true
+
+[node name="FacePanelBottom" type="Sprite" parent="Textbox"]
+modulate = Color( 0.603922, 0.603922, 0.603922, 1 )
+position = Vector2( 112.134, 616.134 )
+scale = Vector2( 0.640892, 0.640892 )
+texture = ExtResource( 13 )
+
+[node name="Face" type="TextureRect" parent="Textbox"]
+material = SubResource( 24 )
+anchor_left = 0.04
+anchor_top = 0.754
+anchor_right = 0.208
+anchor_bottom = 0.962
+margin_left = 0.159996
+margin_top = 0.119995
+margin_right = -0.368011
+margin_bottom = 0.359924
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FacePanelTop" type="Sprite" parent="Textbox"]
+position = Vector2( 111.692, 617.134 )
+scale = Vector2( 0.622053, 0.625 )
+z_as_relative = false
+texture = ExtResource( 12 )
+
+[node name="Name" type="RichTextLabel" parent="Textbox"]
+anchor_left = 0.101
+anchor_top = 0.767
+anchor_right = 0.885
+anchor_bottom = 0.941
+margin_left = -53.6487
+margin_top = -64.24
+margin_right = -21.6487
+margin_bottom = -147.513
+custom_fonts/bold_italics_font = SubResource( 25 )
+custom_fonts/italics_font = SubResource( 26 )
+custom_fonts/bold_font = SubResource( 27 )
+custom_fonts/normal_font = SubResource( 28 )
+bbcode_enabled = true
+bbcode_text = "Clownpiece"
+text = "Clownpiece"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ScrollbackBG" type="ColorRect" parent="."]
+visible = false
+material = SubResource( 29 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.0705882, 0.105882, 0.188235, 0.501961 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Scrollback" type="ScrollContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -288.0
+margin_right = 288.0
+mouse_filter = 2
+scroll_horizontal_enabled = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="List" type="VBoxContainer" parent="Scrollback"]
+margin_right = 576.0
+size_flags_horizontal = 3
+custom_constants/separation = 0
+
+[node name="Fadeout" type="ColorRect" parent="."]
+visible = false
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fadeout"]
+anims/fadein = SubResource( 30 )
+anims/fadeout = SubResource( 31 )
+
+[node name="BleepPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 15 )
+
+[node name="ScreenFader" type="TextureRect" parent="."]
+material = SubResource( 32 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource( 23 )
+script = ExtResource( 21 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScreenFader"]
+margin_right = 304.0
+margin_bottom = 136.0
+__meta__ = {
+"_edit_use_anchors_": false
+}

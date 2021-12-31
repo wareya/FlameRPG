@@ -1,0 +1,7 @@
+internal_name	name	type	formula	power	script	mp cost	wait factor	element	target mode	target type	desc
+quick attack	Quick Attack	physical	normal	0.8	none	5	0.7	none	single	enemy	Slightly weak attack, but faster than default.
+star	Star	magic	normal	0.8	none	7	1.2	none	single	enemy	Deals weak non-elemental magic damage.
+fire	Fire	magic	normal	1	none	5	1.2	fire	single	enemy	Deals weak fire magic damage.
+thunder	Thunder	magic	normal	1	none	10	1.5	thunder	all	enemy	Deals weak lightning magic damage. Multitarget.
+delay action	Delay Action	physical	normal	0.5	delay	5	1	none	single	enemy	Weak attack. Delays the target's next move. 
+nuke	Nuke	magic	normal	100000	none	0	0.1	none	all	enemy	Deals a lot of damage to everything that can be damaged.

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/battle victory jingle.ogg-b5876d21267cbbb9c6ec8b276d86e3db.oggstr"
+
+[deps]
+
+source_file="res://assets/bgm/battle victory jingle.ogg"
+dest_files=[ "res://.import/battle victory jingle.ogg-b5876d21267cbbb9c6ec8b276d86e3db.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=1.77

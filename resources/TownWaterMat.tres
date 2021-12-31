@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[sub_resource type="Shader" id=1]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+const vec2 res = vec2(192.0, 64.0);
+
+//float sine(float time, float freq, float speed, float amplitude)
+//{
+    //return sin(time*speed+uv2.y/res.y*speed)/res.x*amplitude;
+//}
+
+void fragment() {
+    vec2 uv2 = floor(UV*res)/res;
+    //vec2 uv2 = UV;
+
+    float offset = 0.0;//mod(uv2.y*9.0/16.0, 1.0);
+    //offset = sin(TIME*3.0+uv2.y*32.0)/res.x*2.0;
+    offset = sin(TIME*2.0+uv2.y*res.y/3.1415926535*0.5)/res.x*0.75;
+    offset += sin(TIME*-8.0+uv2.y*res.y/3.1415926535*4.0)/res.x*0.5;
+    offset += sin(TIME*-9.0+uv2.y*res.y/3.1415926535*8.0)/res.x*0.25;
+    vec4 test = texture(TEXTURE, UV).rgba;
+    if(test.a < 0.5 || test.b < 0.5 || test.r > 0.5)
+        offset = 0.0;
+    else
+    {
+        offset *= 1.0;
+    }
+    
+    //vec2 n_out8p0 = vec2(mod(uv2.x - TIME/16.0*3.75 + offset, 1.0), mod(uv2.y, 1.0));
+    vec2 n_out8p0 = uv2 + vec2(offset, 0.0);
+    n_out8p0.x = n_out8p0.x*res.x;
+    n_out8p0.x = round(n_out8p0.x);
+    n_out8p0.x = n_out8p0.x/res.x;
+    COLOR.rgba = texture(TEXTURE, n_out8p0.xy).rgba;
+}"
+
+[resource]
+shader = SubResource( 1 )

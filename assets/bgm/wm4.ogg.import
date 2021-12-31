@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/wm4.ogg-d2e01f740aec1aaf74a2ba33664dcb1c.oggstr"
+
+[deps]
+
+source_file="res://assets/bgm/wm4.ogg"
+dest_files=[ "res://.import/wm4.ogg-d2e01f740aec1aaf74a2ba33664dcb1c.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=43.851

@@ -1,0 +1,6 @@
+internal_name	name	icon	tachie	level	exp	hp	mp	strength	speed	endurance	agility	intelligence	wisdom	luck
+pc_cirno	Cirno	charart/FaceA-0.png	charart/TachieA-0.png	1	0	30	5	40	15	20	30	15	50	50
+pc_rumia	Rumia	charart/FaceB-0.png	charart/TachieB-0.png	1	0	20	5	15	20	20	10	30	10	40
+pc_youmu	Youmu	charart/FaceC-0.png	charart/TachieC-0.png	1	0	40	5	25	30	10	10	50	40	20
+pc_clownpiece	Clownpiece	charart/FaceD-0.png	charart/TachieD-0.png	1	0	50	5	20	20	30	30	25	25	30
+pc_mystia	Mystia	charart/FaceE-0.png	charart/TachieE-0.png	1	0	30	5	30	20	20	20	40	30	20

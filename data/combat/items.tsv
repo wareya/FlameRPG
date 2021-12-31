@@ -1,0 +1,2 @@
+internal_name	name	icon	action	money	datums	consume	max_count	multistack	desc
+potion	Potion		HealPotion	20	HP;20	true	20	true	A health potion. Heals 20 HP.

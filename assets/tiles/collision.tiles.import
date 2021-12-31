@@ -1,0 +1,18 @@
+[remap]
+
+importer="xelivous.auto_tileset"
+type="TileSet"
+path="res://.import/collision.tiles-dc688ae2b8213af041e936606a7fa4fe.tres"
+
+[deps]
+
+source_file="res://assets/tiles/collision.tiles"
+dest_files=[ "res://.import/collision.tiles-dc688ae2b8213af041e936606a7fa4fe.tres" ]
+
+[params]
+
+fallback_tile_size=16
+fallback_collision_strategy="none"
+fallback_tile_type="autotile"
+fallback_bitmask="3x3minimal"
+enable_merging=true

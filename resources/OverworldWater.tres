@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[sub_resource type="Shader" id=1]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+void fragment() {
+    vec2 uv2 = floor(UV*16.0)/16.0;
+
+    float offset = mod(uv2.y*9.0/16.0, 1.0);
+
+    vec2 n_out8p0 = vec2(mod(uv2.x - TIME/16.0*3.75 + offset, 1.0), mod(uv2.y, 1.0));
+    COLOR.rgb = texture(TEXTURE, n_out8p0.xy).rgb;
+}"
+
+[resource]
+shader = SubResource( 1 )

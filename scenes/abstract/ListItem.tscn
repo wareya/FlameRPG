@@ -1,0 +1,105 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://scenes/abstract/ListItem.gd" type="Script" id=1]
+[ext_resource path="res://scenes/abstract/ListLabel.gd" type="Script" id=2]
+[ext_resource path="res://resources/VectorFont.tres" type="Theme" id=3]
+[ext_resource path="res://assets/dev art/icons.png" type="Texture" id=4]
+[ext_resource path="res://resources/BGOuterStyle.tres" type="StyleBox" id=5]
+[ext_resource path="res://resources/BGMiddleStyle.tres" type="StyleBox" id=6]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 4 )
+region = Rect2( 0, 0, 16, 16 )
+
+[node name="ListItem" type="Button"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 768.0
+margin_bottom = 54.0
+rect_min_size = Vector2( 0, 54 )
+mouse_default_cursor_shape = 2
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGOuter" type="Panel" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 2.0
+margin_bottom = -2.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGMiddle" type="Panel" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 5.0
+margin_bottom = -5.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Icon" type="TextureRect" parent="."]
+margin_left = 10.0
+margin_top = 3.0
+margin_right = 58.0
+margin_bottom = 51.0
+mouse_filter = 2
+texture = SubResource( 1 )
+expand = true
+stretch_mode = 6
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Wrap" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 64.0
+margin_top = 12.0
+margin_right = -144.0
+margin_bottom = -8.0
+mouse_filter = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ListLabel" type="RichTextLabel" parent="Wrap"]
+anchor_right = 1.0
+margin_top = -3.0
+margin_bottom = 34.0
+mouse_filter = 2
+theme = ExtResource( 3 )
+custom_constants/line_separation = -4
+text = "Sword of Unconditional Evil"
+scroll_active = false
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Count" type="RichTextLabel" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -136.0
+margin_top = 9.0
+margin_right = -8.0
+margin_bottom = -8.0
+mouse_filter = 2
+theme = ExtResource( 3 )
+text = "999/999"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="focus_entered" from="." to="." method="_on_ListItem_focus_entered"]
+[connection signal="mouse_entered" from="." to="." method="_on_ListItem_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_ListItem_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_ListItem_pressed"]

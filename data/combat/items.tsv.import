@@ -1,0 +1,13 @@
+[remap]
+
+importer="wareya.tsv"
+type="Resource"
+path="res://.import/items.tsv-2dbdce1f03f0b7dbb387231214ebf7a9.tres"
+
+[deps]
+
+source_file="res://data/combat/items.tsv"
+dest_files=[ "res://.import/items.tsv-2dbdce1f03f0b7dbb387231214ebf7a9.tres" ]
+
+[params]
+

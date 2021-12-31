@@ -1,0 +1,12 @@
+{
+    "tiles": [
+        {
+            "name": "collision", 
+            "texture": "collision.png",
+            "collision": "scanline",
+            "tile_size": 16,
+            "type": "autotile",
+            "no_filter": true
+        },
+    ]
+}

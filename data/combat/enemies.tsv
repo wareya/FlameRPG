@@ -1,0 +1,4 @@
+internal_name	name	sprite	level	exp	hp	mp	strength	speed	endurance	agility	intelligence	wisdom	luck
+rat	Rat	enemyart/rpg rat 512.png	1	5	30	0	15	25	5	20	0	0	15
+rabbit	Rabbit	enemyart/rpg rabbit 512.png	2	9	20	10	10	15	15	10	25	21	60
+wolf	Wolf	enemyart/rpg wolf 512.png	3	15	40	2	16	16	22	22	22	22	30

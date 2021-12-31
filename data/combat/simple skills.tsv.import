@@ -1,0 +1,13 @@
+[remap]
+
+importer="wareya.tsv"
+type="Resource"
+path="res://.import/simple skills.tsv-da022aeaa3a092ca08712c49b3a92ea5.tres"
+
+[deps]
+
+source_file="res://data/combat/simple skills.tsv"
+dest_files=[ "res://.import/simple skills.tsv-da022aeaa3a092ca08712c49b3a92ea5.tres" ]
+
+[params]
+

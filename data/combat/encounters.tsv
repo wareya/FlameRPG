@@ -1,0 +1,9 @@
+internal_name	a	b	c	d	e	f	g	h
+test1	rat	rabbit						
+test2	rat	rat	rat					
+test3	rat	rat	rabbit					
+test4	rabbit	rabbit	rabbit					
+test5	rat	rabbit	wolf					
+test6	rabbit	wolf	wolf					
+test7	rat	rat	rat	rat	rat			
+test8	wolf	rabbit	rabbit	rabbit	wolf			

@@ -1,0 +1,465 @@
+[gd_scene load_steps=17 format=2]
+
+[ext_resource path="res://assets/font/Oxanium-SemiBold.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://assets/font/Ox32.tres" type="DynamicFont" id=2]
+[ext_resource path="res://assets/font/Ox20.tres" type="DynamicFont" id=3]
+[ext_resource path="res://scenes/abstract/BattleCharHUD.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/abstract/DescMenu.tscn" type="PackedScene" id=5]
+[ext_resource path="res://scenes/abstract/BattleScene.gd" type="Script" id=6]
+[ext_resource path="res://scenes/abstract/ItemMenu.gd" type="Script" id=7]
+[ext_resource path="res://assets/enemyart/rpg rabbit 512.png" type="Texture" id=8]
+[ext_resource path="res://assets/enemyart/rpg rat 512.png" type="Texture" id=9]
+[ext_resource path="res://resources/BGOuterStyle.tres" type="StyleBox" id=10]
+[ext_resource path="res://resources/BGMiddleStyle.tres" type="StyleBox" id=11]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Default"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 0.366022 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 0.517632 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("InputBlocker:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "Encounter"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 0.366022, 0.353554 ),
+"update": 0,
+"values": [ -1080.0, 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 0.517632, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( 1, 1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("InputBlocker:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[sub_resource type="GDScript" id=3]
+script/source = "extends GridContainer
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+    pass # Replace with function body.
+
+# 5a8fff
+func check_button(button : Button, target : Control):
+    if !button.disabled and button.is_hovered():
+        target.add_stylebox_override(\"panel\", preload(\"res://resources/BGMiddleStyleBlue2.tres\"))
+    elif !button.disabled and button.has_focus():
+        target.add_stylebox_override(\"panel\", preload(\"res://resources/BGMiddleStyleBlue.tres\"))
+    else:
+        target.add_stylebox_override(\"panel\", preload(\"res://resources/BGMiddleStyle.tres\"))
+    pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+    check_button($Attack, $Attack/BGInner)
+    check_button($Skill , $Skill/BGInner)
+    check_button($Defend, $Defend/BGInner)
+    check_button($Item  , $Item/BGInner)
+"
+
+[sub_resource type="DynamicFont" id=4]
+size = 32
+outline_size = 1
+font_data = ExtResource( 1 )
+
+[sub_resource type="StreamTexture" id=5]
+flags = 23
+
+[node name="BattleScene" type="CanvasLayer" groups=[
+"Combat",
+]]
+offset = Vector2( 640, 360 )
+transform = Transform2D( 1, 0, 0, 1, 640, 360 )
+script = ExtResource( 6 )
+
+[node name="SceneAnim" type="AnimationPlayer" parent="."]
+autoplay = "Default"
+anims/Default = SubResource( 1 )
+anims/Encounter = SubResource( 2 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -640.0
+margin_top = -360.0
+margin_right = -640.0
+margin_bottom = -360.0
+color = Color( 0, 0, 0, 0.376471 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Enemies" type="Control" parent="."]
+anchor_right = 1.0
+margin_left = -448.0
+margin_top = -296.0
+margin_right = -832.0
+margin_bottom = 24.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="A" type="TextureRect" parent="Enemies"]
+anchor_left = 0.5
+anchor_top = 0.545
+anchor_right = 0.5
+anchor_bottom = 0.545
+margin_left = -128.0
+margin_top = -110.4
+margin_right = 128.0
+margin_bottom = 145.6
+texture = ExtResource( 9 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="B" type="TextureRect" parent="Enemies"]
+anchor_left = 0.5
+anchor_top = 0.545
+anchor_right = 0.5
+anchor_bottom = 0.545
+margin_left = 96.0
+margin_top = -46.4
+margin_right = 352.0
+margin_bottom = 209.6
+rect_pivot_offset = Vector2( 32, 32 )
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Party" type="Control" parent="."]
+anchor_right = 1.0
+margin_left = -632.0
+margin_top = 208.0
+margin_right = -648.0
+margin_bottom = 364.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BattleCharHUD" parent="Party" instance=ExtResource( 4 )]
+anchor_left = 0.367188
+anchor_top = 0.047619
+anchor_right = 0.367188
+anchor_bottom = 0.047619
+
+[node name="Buttons" type="GridContainer" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -384.0
+margin_top = -584.0
+margin_right = -896.0
+margin_bottom = -536.0
+columns = 4
+script = SubResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Attack" type="Button" parent="Buttons"]
+margin_right = 189.0
+margin_bottom = 48.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/font = ExtResource( 2 )
+text = "Attack"
+flat = true
+
+[node name="BGOuter" type="Panel" parent="Buttons/Attack"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGInner" type="Panel" parent="Buttons/Attack"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 3.0
+margin_bottom = -3.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Skill" type="Button" parent="Buttons"]
+margin_left = 193.0
+margin_right = 382.0
+margin_bottom = 48.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/font = ExtResource( 2 )
+text = "Skill"
+flat = true
+
+[node name="BGOuter" type="Panel" parent="Buttons/Skill"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGInner" type="Panel" parent="Buttons/Skill"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 3.0
+margin_bottom = -3.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Defend" type="Button" parent="Buttons"]
+margin_left = 386.0
+margin_right = 575.0
+margin_bottom = 48.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/font = ExtResource( 2 )
+text = "Defend"
+flat = true
+
+[node name="BGOuter" type="Panel" parent="Buttons/Defend"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGInner" type="Panel" parent="Buttons/Defend"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 3.0
+margin_bottom = -3.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Item" type="Button" parent="Buttons"]
+margin_left = 579.0
+margin_right = 768.0
+margin_bottom = 48.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/font = ExtResource( 2 )
+text = "Item"
+flat = true
+
+[node name="BGOuter" type="Panel" parent="Buttons/Item"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BGInner" type="Panel" parent="Buttons/Item"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 3.0
+margin_bottom = -3.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Log" type="RichTextLabel" parent="."]
+margin_left = -480.0
+margin_top = 96.0
+margin_right = 480.0
+margin_bottom = 136.0
+custom_fonts/bold_font = SubResource( 4 )
+custom_fonts/normal_font = ExtResource( 2 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+custom_constants/shadow_as_outline = 0
+bbcode_enabled = true
+bbcode_text = "[b]asdf[/b]"
+text = "asdf"
+scroll_following = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SkillMenu" parent="." instance=ExtResource( 5 )]
+visible = false
+margin_left = -640.0
+margin_top = -360.0
+margin_right = -640.0
+margin_bottom = -360.0
+
+[node name="ItemMenu" parent="." instance=ExtResource( 5 )]
+visible = false
+margin_left = -640.0
+margin_top = -360.0
+margin_right = -640.0
+margin_bottom = -360.0
+script = ExtResource( 7 )
+
+[node name="CTB" type="ScrollContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -832.0
+margin_top = -328.0
+margin_right = -656.0
+margin_bottom = 80.0
+scroll_horizontal_enabled = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="List" type="VBoxContainer" parent="CTB"]
+margin_right = 176.0
+margin_bottom = 408.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="CTB/List"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 176.0
+rect_clip_content = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect" type="TextureRect" parent="CTB/List/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 1.0
+margin_right = -95.0
+margin_bottom = -60.0
+rect_scale = Vector2( 3, 3 )
+rect_pivot_offset = Vector2( 0, 0.408 )
+rect_clip_content = true
+size_flags_horizontal = 3
+texture = SubResource( 5 )
+expand = true
+stretch_mode = 4
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="InputBlocker" type="ColorRect" parent="."]
+visible = false
+anchor_top = -0.5
+anchor_bottom = 0.5
+margin_left = -640.0
+margin_right = 640.0
+color = Color( 0, 0, 0, 0 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FinishPanel" type="Label" parent="."]
+margin_left = -272.0
+margin_top = -64.0
+margin_right = 182.0
+margin_bottom = -19.0
+rect_scale = Vector2( 1.49471, 2.29235 )
+custom_fonts/font = ExtResource( 3 )
+text = "battle over etc
+will add an actual ui for this later"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="Buttons/Attack" to="." method="_on_Attack_pressed"]
+[connection signal="pressed" from="Buttons/Skill" to="." method="_on_Skill_pressed"]
+[connection signal="focus_entered" from="Buttons/Defend" to="." method="_on_Defend_focus_entered"]
+[connection signal="focus_exited" from="Buttons/Defend" to="." method="_on_Defend_focus_exited"]
+[connection signal="gui_input" from="Buttons/Defend" to="." method="_on_Defend_gui_input"]
+[connection signal="mouse_entered" from="Buttons/Defend" to="." method="_on_Defend_mouse_entered"]
+[connection signal="mouse_exited" from="Buttons/Defend" to="." method="_on_Defend_mouse_exited"]
+[connection signal="pressed" from="Buttons/Defend" to="." method="_on_Defend_pressed"]
+[connection signal="pressed" from="Buttons/Item" to="." method="_on_Item_pressed"]

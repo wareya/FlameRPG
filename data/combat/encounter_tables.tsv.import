@@ -1,0 +1,13 @@
+[remap]
+
+importer="wareya.tsv"
+type="Resource"
+path="res://.import/encounter_tables.tsv-3210e9d691051bb3019b79fe658d391c.tres"
+
+[deps]
+
+source_file="res://data/combat/encounter_tables.tsv"
+dest_files=[ "res://.import/encounter_tables.tsv-3210e9d691051bb3019b79fe658d391c.tres" ]
+
+[params]
+
