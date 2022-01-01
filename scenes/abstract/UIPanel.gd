@@ -42,6 +42,7 @@ func _ready():
         push_text_squishy("Trash item " + str(i+1), "auto", Vector2())
     
     var _unused = connect("picked", self, "print_confirmed")
+    _unused = connect("focused", self, "print_focused")
     _unused = connect("cancelled", self, "print_cancelled")
     _unused = $Scroller.get_v_scrollbar().connect("scrolling", self, "_grab_focus")
 
@@ -51,6 +52,9 @@ func _grab_focus():
 func print_confirmed(dict):
     print("confirmed: ", dict)
     $Confirm.play()
+
+func print_focused(dict):
+    print("focused: ", dict)
 
 func print_cancelled():
     print("cancelled")
@@ -83,6 +87,7 @@ func _notification(notif : int):
 
 var focus_wrap = false
 signal picked
+signal focused
 signal cancelled
 var click_target = null
 var click_target_confirmed = true
@@ -128,6 +133,7 @@ func _gui_input(_e):
                     break
             if target:
                 focused = buttons.find(target)
+                process_time = 0.0
                 focus_changed = true
                 rescroll_nobuffer = true
                 click_target = focused
@@ -159,6 +165,7 @@ func _gui_input(_e):
                 $Scroller.scroll_vertical += sign(diff) * scrollpast_amount
             else:
                 $Move.play()
+        emit_signal("focused", {"entry" : buttons[focused], "in_buttons" : focused, "in_entries" : entries.find(buttons[focused]) })
     pass
 
 func _input(e : InputEvent):
@@ -328,7 +335,7 @@ class UIEntry extends Reference:
         var ret = real_pos
         ret.position.x -= 12
         ret.position.y += target.rect_position.y
-        ret.size.x = target.rect_size.x
+        ret.size.x = target.rect_size.x - 8
         return ret
 
 
