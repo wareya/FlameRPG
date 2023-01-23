@@ -15,7 +15,7 @@ void vertex() {
 }
 
 uniform float bottom_opacity = 0.5;
-uniform float bottom_opacity_cutoff = 18.0;
+uniform float bottom_opacity_cutoff = 24.0;
 
 void fragment() {
 // Input:3
@@ -91,10 +91,7 @@ tracks/0/keys = {
 
 [sub_resource type="AtlasTexture" id=7]
 
-[node name="WorldCharacter" type="KinematicBody2D" groups=[
-"Character",
-"Interactable",
-]]
+[node name="WorldCharacter" type="KinematicBody2D" groups=["Character", "Interactable"]]
 collision_mask = 1025
 script = ExtResource( 1 )
 dialogue_cutscene = ExtResource( 3 )

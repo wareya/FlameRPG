@@ -284,7 +284,7 @@ func _process(delta):
     
     #$AnimationPlayer.play("dir"+str(int(floor(running_delta/1.0))%4)+"_walk")
     
-    $Sprite.material.set_shader_param("bottom_opacity_cutoff", 18.0)
+    $Sprite.material.set_shader_param("bottom_opacity_cutoff", 22.0)
     $Sprite.material.set_shader_param("bottom_opacity", 1.0)
     for _forest_sheet in get_tree().get_nodes_in_group("ForestTiles"):
         var forest_sheet : TileMap = _forest_sheet
@@ -297,7 +297,7 @@ func _process(delta):
                     break
             for v in [Vector2.UP]:
                 if forest_sheet.get_cellv(vpos + v) == TileMap.INVALID_CELL:
-                    $Sprite.material.set_shader_param("bottom_opacity_cutoff", 22.0)
+                    $Sprite.material.set_shader_param("bottom_opacity_cutoff", 24.0)
                     broke = true
             if broke:
                 break
@@ -400,6 +400,8 @@ func process_motion(delta):
         var diff = movespeed*speedmod*tile_size.x*delta - motion.length()
         if diff < 0:
             var norm = motion.normalized()
+            if abs(norm.x) == abs(norm.y):
+                norm *= 1.2
             #norm /= max(abs(norm.x), abs(norm.y))
             $Sprite.global_position += norm*movespeed*speedmod*delta*tile_size
         else:

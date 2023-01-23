@@ -27,8 +27,8 @@ func interact():
     if !interactable:
         return
     if text != "":
-        var cutscene = DialogueScene.build(text)
-        Manager.call_cutscene(cutscene, "cutscene")
+        var cutscene_object = DialogueScene.build(text)
+        Manager.call_cutscene(cutscene_object, "cutscene")
     else:
         Manager.call_cutscene(dialogue_cutscene_node, "cutscene")
     yield(Manager, "cutscene_completed")

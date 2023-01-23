@@ -193,7 +193,7 @@ var fontdata = preload("res://assets/font/Quantico-Regular.ttf")
 onready var font = makefont()
 var font_height = 0.0
 func makefont():
-    fontdata.hinting = DynamicFontData.HINTING_NONE
+    #fontdata.hinting = DynamicFontData.HINTING_NONE
     var dynfont = DynamicFont.new()
     dynfont.font_data = fontdata
     dynfont.size = 24
@@ -223,16 +223,11 @@ func flow_text(entry : UIEntry, pos : Vector2 = Vector2()):
     
     var bounds = entry.bounds
     if bounds.x == 0 or bounds.y == 0:
-        bounds = flow_target.rect_size - pos - Vector2(16, 4)
-    #bounds.x = min(bounds.x, flow_target.rect_size.x)
-    #bounds.y = min(bounds.y, flow_target.rect_size.y)
-    
-    #label.rect_size = font.get_wordwrap_string_size(entry.text, bounds.x)
-    #print(font.get_wordwrap_string_size("", bounds.x))
+        bounds = flow_target.rect_size - pos - Vector2(24, 4)
     
     var string_size = font.get_string_size(entry.text)
     var string_size_wordwrap = font.get_wordwrap_string_size(entry.text, bounds.x)
-    label.rect_size = Vector2(min(string_size.x, string_size_wordwrap.x), string_size_wordwrap.y)
+    label.rect_size = Vector2(min(string_size.x, string_size_wordwrap.x) + 1.0, string_size_wordwrap.y).ceil()
     
     var sprite = null
     if entry.icon:
@@ -247,7 +242,7 @@ func flow_text(entry : UIEntry, pos : Vector2 = Vector2()):
         sprite.position.y += label.rect_size.y/2.0
         bounds.x -= actual_size + 4
         label.rect_position.x += actual_size + 4
-        label.rect_size.x = min(label.rect_size.x, bounds.x)
+        label.rect_size.x = ceil(min(label.rect_size.x, bounds.x))
     
     var tag
     if entry.tag != "" and entry.tag is String:
@@ -265,17 +260,21 @@ func flow_text(entry : UIEntry, pos : Vector2 = Vector2()):
         #tag.rect_pivot_offset = tag_size
         tag.rect_scale.x *= scale_x
         var actual_size = tag.rect_size.x * tag.rect_scale.x
-        tag.rect_position.x = label.rect_position.x + bounds.x - actual_size - 10
+        tag.rect_position.x = label.rect_position.x + bounds.x - actual_size
         #tag.rect_position.y += flow_target.rect_size.x - actual_size
-        bounds.x -= actual_size + 10
-        label.rect_size.x = min(label.rect_size.x, bounds.x)
+        bounds.x -= actual_size + 8
+        label.rect_size.x = ceil(min(label.rect_size.x, bounds.x))
         
     string_size_wordwrap = font.get_wordwrap_string_size(entry.text, label.rect_size.x)
-    label.rect_size.y = string_size_wordwrap.y
+    var old = label.rect_size.x
+    label.rect_size = string_size_wordwrap + Vector2(0.0, 0.0)
+    print("new rect size... for ", entry.text, "(against)", old)
+    print(label.rect_size)
     
     if entry.squish:
+        label.fit_content_height = false
         var available_width = min(bounds.x, label.rect_size.x)
-        var actual_size = font.get_string_size(entry.text)
+        var actual_size = font.get_string_size(entry.text).ceil()
         var actual_width = actual_size.x
         var scale_x = min(1.0, available_width/actual_width)
         if scale_x > 0:

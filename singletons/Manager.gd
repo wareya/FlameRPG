@@ -685,7 +685,8 @@ func backlog_hide():
     cutscene_paused = false
     $ScrollbackBG.hide()
     # scrolling doesn't update properly if we hide the scroll container, so we have to emulate hiding it with modulation and input mode stuff instead
-    $Scrollback.show()
+#$Scrollback.show()
+    $Scrollback.rect_position.y = -$Scrollback.rect_size.y
     $Scrollback.modulate.a = 0.0
     $Scrollback.mouse_filter = Control.MOUSE_FILTER_IGNORE
     $Textbox.visible = textbox_visibility_intent
@@ -696,6 +697,7 @@ func backlog_show():
     $Textbox.hide()
     $ScrollbackBG.show()
     $Scrollback.show()
+    $Scrollback.rect_position.y = 0
     $Scrollback.modulate.a = 1.0
     $Scrollback.mouse_filter = Control.MOUSE_FILTER_IGNORE
     $Scrollback.force_update_transform()

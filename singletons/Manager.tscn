@@ -104,24 +104,6 @@ outline_color = Color( 0.223529, 0.227451, 0.286275, 1 )
 use_filter = true
 font_data = ExtResource( 20 )
 
-[sub_resource type="AtlasTexture" id=8]
-region = Rect2( 144, 0, 48, 48 )
-
-[sub_resource type="AtlasTexture" id=9]
-region = Rect2( 192, 0, 48, 48 )
-
-[sub_resource type="AtlasTexture" id=10]
-region = Rect2( 240, 0, 48, 48 )
-
-[sub_resource type="AtlasTexture" id=11]
-region = Rect2( 0, 0, 48, 48 )
-
-[sub_resource type="AtlasTexture" id=12]
-region = Rect2( 48, 0, 48, 48 )
-
-[sub_resource type="AtlasTexture" id=13]
-region = Rect2( 96, 0, 48, 48 )
-
 [sub_resource type="AtlasTexture" id=14]
 region = Rect2( 240, 0, 48, 48 )
 
@@ -140,16 +122,34 @@ region = Rect2( 144, 0, 48, 48 )
 [sub_resource type="AtlasTexture" id=19]
 region = Rect2( 192, 0, 48, 48 )
 
+[sub_resource type="AtlasTexture" id=8]
+region = Rect2( 144, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=9]
+region = Rect2( 192, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=10]
+region = Rect2( 240, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=11]
+region = Rect2( 0, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=12]
+region = Rect2( 48, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=13]
+region = Rect2( 96, 0, 48, 48 )
+
 [sub_resource type="SpriteFrames" id=20]
 animations = [ {
-"frames": [ SubResource( 8 ), SubResource( 9 ), SubResource( 10 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ), SubResource( 8 ), SubResource( 8 ) ],
-"loop": true,
-"name": "next",
-"speed": 15.0
-}, {
 "frames": [ SubResource( 14 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 15 ), SubResource( 16 ), SubResource( 17 ), SubResource( 18 ), SubResource( 19 ), SubResource( 14 ), SubResource( 14 ) ],
 "loop": true,
 "name": "done",
+"speed": 15.0
+}, {
+"frames": [ SubResource( 8 ), SubResource( 9 ), SubResource( 10 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ), SubResource( 8 ), SubResource( 8 ) ],
+"loop": true,
+"name": "next",
 "speed": 15.0
 } ]
 
@@ -269,7 +269,7 @@ tracks/0/keys = {
 
 [sub_resource type="ShaderMaterial" id=32]
 shader = ExtResource( 22 )
-shader_param/fadeamount = 0.0
+shader_param/fadeamount = -0.617
 shader_param/invert = false
 
 [node name="Manager" type="CanvasLayer"]
@@ -362,14 +362,14 @@ margin_top = -8.23999
 margin_right = -0.320007
 margin_bottom = -8.23999
 rect_clip_content = false
-custom_fonts/bold_italics_font = SubResource( 4 )
-custom_fonts/italics_font = SubResource( 5 )
-custom_fonts/bold_font = SubResource( 6 )
-custom_fonts/normal_font = SubResource( 7 )
 custom_colors/font_color_shadow = Color( 0.223529, 0.227451, 0.286275, 1 )
 custom_constants/shadow_offset_x = 3
 custom_constants/shadow_offset_y = 1
 custom_constants/line_separation = -8
+custom_fonts/bold_italics_font = SubResource( 4 )
+custom_fonts/italics_font = SubResource( 5 )
+custom_fonts/bold_font = SubResource( 6 )
+custom_fonts/normal_font = SubResource( 7 )
 bbcode_enabled = true
 bbcode_text = "Is this [b]really[/b] where we're supposed to go? It smells [i]weird[/i], and I'm getting kind of weirded out. We should get out of here. 
 [b][i]shuffling noises[/i][/b]"
@@ -383,7 +383,7 @@ __meta__ = {
 position = Vector2( 848, 656 )
 frames = SubResource( 20 )
 animation = "next"
-frame = 3
+frame = 15
 playing = true
 
 [node name="FacePanelBottom" type="Sprite" parent="Textbox"]
@@ -453,9 +453,6 @@ margin_left = -288.0
 margin_right = 288.0
 mouse_filter = 2
 scroll_horizontal_enabled = false
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="List" type="VBoxContainer" parent="Scrollback"]
 margin_right = 576.0
@@ -489,6 +486,7 @@ __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
+fadeamount = -0.617
 
 [node name="RichTextLabel" type="RichTextLabel" parent="ScreenFader"]
 margin_right = 304.0

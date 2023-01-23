@@ -16,8 +16,10 @@ func _process(_delta):
 
 func _init(time : float).():
     pause_mode = PAUSE_MODE_PROCESS
-    var tree : SceneTree = get_tree()
-    if !tree:
+    var tree : SceneTree
+    if is_inside_tree():
+        tree = get_tree()
+    else:
         tree = CombatDB.get_tree()
     tree.get_root().add_child(self)
     signaller(time)
