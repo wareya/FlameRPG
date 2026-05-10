@@ -398,7 +398,8 @@ __meta__ = {
 }
 
 [node name="List" type="VBoxContainer" parent="CTB"]
-margin_right = 164.0
+margin_right = 176.0
+margin_bottom = 408.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 

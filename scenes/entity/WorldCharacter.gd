@@ -208,6 +208,7 @@ func think_ai_movement(delta):
 
 var running_delta = 0.0
 func _process(delta):
+    
     if $Sprite.texture != sprite:
         $Sprite.texture = sprite
     $Polygon2D.visible = true
@@ -222,6 +223,7 @@ func _process(delta):
     
     if Engine.editor_hint:
         return
+    
     if player_controlled:
         if Manager.input_mode == "overworld":
             read_player_movement()

@@ -100,9 +100,6 @@ margin_bottom = 200.0
 rect_pivot_offset = Vector2( 192, 200 )
 theme = SubResource( 2 )
 script = ExtResource( 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="PanelBG" type="NinePatchRect" parent="."]
 show_behind_parent = true

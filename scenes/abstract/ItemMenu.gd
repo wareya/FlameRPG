@@ -77,7 +77,9 @@ func rebuild(user : CombatTypes.Entity, items : Array, mode = "battle_use"):
         else:
             listitem = $List.add_button(item.name, item)
         listitem.set_icon(2)
-        if mode == "battle_use" and user and !item.action.can_use(user):
+        if !item.action:
+            listitem.disabled = true
+        elif mode == "battle_use" and user and !item.action.can_use(user):
             listitem.disabled = true
         elif mode == "camp":
             pass
